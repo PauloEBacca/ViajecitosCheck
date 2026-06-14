@@ -1,0 +1,8 @@
+export { HomePage } from './HomePage'
+export { AgendaPage } from './AgendaPage'
+export { MapaSuenosPage } from './MapaSuenosPage'
+export { BlogPage } from './BlogPage'
+export { InspiracionPage } from './InspiracionPage'
+export { FrasesPage } from './FrasesPage'
+export { DescubrirPage } from './DescubrirPage'
+export { RoadmapPage } from './RoadmapPage'

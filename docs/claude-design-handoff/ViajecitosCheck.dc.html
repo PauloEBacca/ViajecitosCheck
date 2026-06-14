@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;}
+body{margin:0;}
+@keyframes fadeUp{from{transform:translateY(12px);}to{transform:none;}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+::selection{background:rgba(139,92,246,0.25);}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:rgba(100,116,139,0.4);border-radius:999px;}
+.vc-noscroll::-webkit-scrollbar{display:none;}
+</style>
+</helmet>
+<div style="{{ rootStyle }}">
+  <div style="{{ stageStyle }}">
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-family:Inter;">
+        <span style="font-size:13px;font-weight:600;color:#e8eefb;opacity:.85;">Vista móvil · 390px</span>
+        <button onClick="{{ toggleTheme }}" style="border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#e8eefb;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter;">{{ themeLabel }}</button>
+        <button onClick="{{ toggleMobile }}" style="border:none;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter;">Volver a escritorio</button>
+      </div>
+    </sc-if>
+
+    <div style="{{ frameStyle }}" class="vc-noscroll">
+
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;font-family:Inter;font-size:13px;font-weight:500;color:var(--muted,#64748b);background:var(--chip,rgba(59,130,246,0.10));border-bottom:1px solid var(--hairline,rgba(15,23,42,0.08));">
+          <span style="width:8px;height:8px;border-radius:999px;background:#ffd60a;display:inline-block;box-shadow:0 0 0 4px rgba(255,214,10,.25);"></span>
+          Vista previa con datos de demostración — Laura &amp; Mateo planean Kioto, agosto 2026
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,32px);background:var(--glass2,rgba(255,255,255,0.78));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--stroke,rgba(255,255,255,0.65));">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#f59e0b);box-shadow:0 8px 20px rgba(59,130,246,.4);"></div>
+            <span style="font-family:Poppins;font-weight:800;font-size:19px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;">ViajecitosCheck</span>
+          </div>
+          <nav style="display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap;">
+            <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="8">
+              <button onClick="{{ n.onClick }}" style="{{ n.style }}">{{ n.label }}</button>
+            </sc-for>
+          </nav>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button onClick="{{ toggleTheme }}" title="Cambiar tema" style="display:flex;align-items:center;gap:7px;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--glass,rgba(255,255,255,.5));color:var(--text,#0f172a);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter;">{{ themeLabel }}</button>
+            <button onClick="{{ toggleMobile }}" title="Vista móvil" style="border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--glass,rgba(255,255,255,.5));color:var(--text,#0f172a);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter;">Móvil</button>
+            <div style="display:flex;align-items:center;gap:8px;padding-left:6px;">
+              <div style="width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Poppins;font-size:14px;">L</div>
+              <span style="font-size:13px;font-weight:600;color:var(--text,#0f172a);">Laura</span>
+            </div>
+          </div>
+        </header>
+      </sc-if>
+
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--glass2,rgba(255,255,255,0.82));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--stroke,rgba(255,255,255,0.65));">
+          <span style="font-family:Poppins;font-weight:800;font-size:17px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;">ViajecitosCheck</span>
+          <div style="width:32px;height:32px;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Poppins;font-size:13px;">L</div>
+        </header>
+      </sc-if>
+
+      <main style="width:100%;max-width:1180px;margin:0 auto;padding:26px clamp(16px,3.5vw,38px) 120px;font-family:Inter;color:var(--text,#0f172a);">
+
+        <!-- ============ INICIO ============ -->
+        <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ true }}">
+          <section style="animation:fadeUp .5s ease;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;align-items:stretch;margin-bottom:22px;">
+              <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:26px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));padding:30px;display:flex;flex-direction:column;justify-content:center;">
+                <span style="align-self:flex-start;background:var(--chip,rgba(59,130,246,0.10));color:#3b82f6;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;margin-bottom:16px;">Viaje activo · 62 días</span>
+                <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;">Vuestro sueño de<br/><span style="background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;">Kioto</span> está en marcha</h1>
+                <p style="color:var(--muted,#64748b);font-size:16px;line-height:1.6;margin:0 0 24px;max-width:46ch;">Laura y Mateo, 15–28 de agosto de 2026 · 14 días. Convierte cada tarea en un paso más cerca de los templos de Fushimi Inari.</p>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  <button onClick="{{ goAgenda }}" style="background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 50%,#ffd60a 100%);color:#fff;border:none;border-radius:999px;padding:14px 26px;font-weight:700;font-family:Inter;cursor:pointer;box-shadow:0 12px 30px rgba(59,130,246,.4);font-size:15px;">Ver mi agenda</button>
+                  <button onClick="{{ goMapa }}" style="background:var(--glass2,rgba(255,255,255,.7));color:var(--text,#0f172a);border:1px solid var(--stroke,rgba(255,255,255,.65));border-radius:999px;padding:14px 24px;font-weight:600;font-family:Inter;cursor:pointer;font-size:15px;">Mapa de sueños</button>
+                </div>
+              </div>
+              <div style="position:relative;border-radius:26px;overflow:hidden;min-height:320px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));background:linear-gradient(135deg,#3b82f6,#8b5cf6);">
+                <img src="{{ heroImg }}" data-seed="kyoto" alt="Kioto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,12,24,.78));"></div>
+                <div style="position:absolute;left:22px;bottom:22px;right:22px;color:#fff;">
+                  <div style="font-size:13px;font-weight:600;opacity:.85;letter-spacing:.04em;">DESTINO PRINCIPAL</div>
+                  <div style="font-family:Poppins;font-weight:800;font-size:28px;">Kioto, Japón</div>
+                  <div style="display:inline-flex;gap:6px;align-items:center;margin-top:8px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;">49% de los preparativos listos</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:26px;">
+              <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+                <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:20px;padding:18px 20px;">
+                  <div style="font-family:Poppins;font-weight:800;font-size:30px;color:{{ s.color }};line-height:1;">{{ s.value }}</div>
+                  <div style="color:var(--muted,#64748b);font-size:13px;font-weight:500;margin-top:6px;">{{ s.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <h2 style="font-family:Poppins;font-weight:700;font-size:22px;margin:0 0 14px;letter-spacing:-.01em;">Vuestros rituales de la semana</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:30px;">
+              <sc-for list="{{ rituales }}" as="r" hint-placeholder-count="3">
+                <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:20px;padding:22px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                  <div style="width:42px;height:42px;border-radius:13px;background:{{ r.bg }};display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:800;color:#fff;font-size:18px;margin-bottom:14px;">{{ r.mark }}</div>
+                  <div style="font-family:Poppins;font-weight:700;font-size:16px;margin-bottom:6px;">{{ r.title }}</div>
+                  <div style="color:var(--muted,#64748b);font-size:14px;line-height:1.5;">{{ r.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;">
+              <h2 style="font-family:Poppins;font-weight:700;font-size:22px;margin:0;letter-spacing:-.01em;">Destinos soñados</h2>
+              <button onClick="{{ goMapa }}" style="background:none;border:none;color:#3b82f6;font-weight:700;font-size:14px;cursor:pointer;font-family:Inter;">Ver todos →</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+              <sc-for list="{{ previewDestinos }}" as="d" hint-placeholder-count="3">
+                <div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));background:linear-gradient(135deg,#8b5cf6,#3b82f6);">
+                  <img src="{{ d.img }}" data-seed="{{ d.seed }}" alt="{{ d.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,12,24,.72));"></div>
+                  <div style="position:absolute;left:16px;bottom:14px;color:#fff;">
+                    <div style="font-family:Poppins;font-weight:700;font-size:18px;">{{ d.name }}</div>
+                    <div style="font-size:12px;opacity:.85;">{{ d.country }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+        <!-- ============ AGENDA ============ -->
+        <sc-if value="{{ isAgenda }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+              <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0;letter-spacing:-.02em;">Agenda de Kioto</h1>
+              <span style="color:var(--muted,#64748b);font-size:14px;">15–28 ago 2026 · 14 días</span>
+            </div>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 22px;">{{ doneCount }} de {{ totalCount }} tareas completadas. Vais muy bien.</p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:24px;">
+              <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:22px;padding:22px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;"><span style="font-weight:600;font-size:14px;">Progreso general</span><span style="font-family:Poppins;font-weight:800;font-size:24px;color:#3b82f6;">{{ pct }}%</span></div>
+                <div style="height:12px;border-radius:999px;background:var(--hairline,rgba(15,23,42,0.08));overflow:hidden;"><div style="height:100%;width:{{ pctW }};background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-radius:999px;transition:width .4s ease;"></div></div>
+              </div>
+              <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:22px;padding:22px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;"><span style="font-weight:600;font-size:14px;">Ilusión del equipo</span><span style="font-family:Poppins;font-weight:800;font-size:24px;color:#8b5cf6;">72%</span></div>
+                <div style="height:12px;border-radius:999px;background:var(--hairline,rgba(15,23,42,0.08));overflow:hidden;"><div style="height:100%;width:72%;background:linear-gradient(90deg,#8b5cf6,#ffd60a);border-radius:999px;"></div></div>
+              </div>
+              <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:22px;padding:22px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-weight:600;font-size:14px;">Presupuesto</span><span style="font-family:Poppins;font-weight:800;font-size:24px;color:#0f172a;color:var(--text,#0f172a);">€4.200</span></div>
+                <div style="color:var(--muted,#64748b);font-size:13px;margin-bottom:10px;">€2.450 ahorrados · 58%</div>
+                <div style="height:12px;border-radius:999px;background:var(--hairline,rgba(15,23,42,0.08));overflow:hidden;"><div style="height:100%;width:58%;background:linear-gradient(90deg,#3b82f6,#ffd60a);border-radius:999px;"></div></div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;">
+              <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:24px;padding:24px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+                  <h2 style="font-family:Poppins;font-weight:700;font-size:19px;margin:0;">Checklist del viaje</h2>
+                  <span style="background:var(--chip,rgba(59,130,246,0.10));color:#3b82f6;font-weight:700;font-size:12px;padding:5px 11px;border-radius:999px;">{{ doneCount }}/{{ totalCount }}</span>
+                </div>
+                <sc-for list="{{ checklist }}" as="grp" hint-placeholder-count="3">
+                  <div style="margin-bottom:18px;">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#64748b);margin-bottom:8px;">{{ grp.name }}</div>
+                    <div style="display:flex;flex-direction:column;gap:2px;">
+                      <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+                        <div onClick="{{ it.onToggle }}" style="display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;cursor:pointer;transition:background .15s;" style-hover="background:var(--chip,rgba(59,130,246,0.08));">
+                          <div style="{{ it.boxStyle }}">{{ it.check }}</div>
+                          <span style="{{ it.labelStyle }}">{{ it.label }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:24px;padding:24px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                  <h2 style="font-family:Poppins;font-weight:700;font-size:19px;margin:0 0 16px;">Presupuesto por categoría</h2>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <sc-for list="{{ budget }}" as="b" hint-placeholder-count="6">
+                      <div>
+                        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span style="font-weight:600;">{{ b.name }}</span><span style="color:var(--muted,#64748b);">€{{ b.amt }}</span></div>
+                        <div style="height:8px;border-radius:999px;background:var(--hairline,rgba(15,23,42,0.08));overflow:hidden;"><div style="height:100%;width:{{ b.w }};background:{{ b.color }};border-radius:999px;"></div></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="position:relative;overflow:hidden;border-radius:24px;padding:24px;background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(59,130,246,.12));border:1px solid var(--stroke,rgba(255,255,255,0.65));">
+                  <span style="position:absolute;top:18px;right:18px;background:#ffd60a;color:#0f172a;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.03em;">PRÓXIMAMENTE</span>
+                  <div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:800;color:#fff;font-size:20px;margin-bottom:14px;">IA</div>
+                  <h3 style="font-family:Poppins;font-weight:700;font-size:18px;margin:0 0 8px;">Asistente IA de itinerarios</h3>
+                  <p style="color:var(--muted,#64748b);font-size:14px;line-height:1.5;margin:0 0 16px;">Genera un plan día a día de Kioto según vuestro presupuesto e intereses. En desarrollo.</p>
+                  <button onClick="{{ goRoadmap }}" style="background:var(--glass2,rgba(255,255,255,.7));border:1px solid var(--stroke,rgba(255,255,255,.65));color:var(--text,#0f172a);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;font-family:Inter;">Ver en el roadmap →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </sc-if>
+
+        <!-- ============ MAPA DE SUEÑOS ============ -->
+        <sc-if value="{{ isMapa }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;">
+            <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em;">Mapa de sueños</h1>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 22px;">Todos los lugares que Laura y Mateo quieren pisar. Añade, prioriza y marca favoritos.</p>
+
+            <div style="position:relative;border-radius:26px;overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));min-height:300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));background:linear-gradient(135deg,#3b82f6,#8b5cf6);">
+              <img src="{{ heroImg }}" data-seed="kyoto" alt="Kioto" style="width:100%;height:100%;min-height:300px;object-fit:cover;" />
+              <div style="padding:32px;display:flex;flex-direction:column;justify-content:center;background:var(--glass2,rgba(255,255,255,0.82));backdrop-filter:blur(10px);">
+                <span style="align-self:flex-start;background:#ffd60a;color:#0f172a;font-weight:800;font-size:11px;padding:5px 11px;border-radius:999px;margin-bottom:14px;">SPOTLIGHT</span>
+                <h2 style="font-family:Poppins;font-weight:800;font-size:30px;margin:0 0 6px;">Kioto, Japón</h2>
+                <p style="color:var(--muted,#64748b);font-size:15px;line-height:1.6;margin:0 0 18px;max-width:42ch;">El viaje activo. 14 días entre templos, jardines zen y callejones de Gion. 49% de los preparativos completados.</p>
+                <div style="display:flex;gap:22px;flex-wrap:wrap;">
+                  <div><div style="font-family:Poppins;font-weight:800;font-size:22px;color:#3b82f6;">14</div><div style="font-size:12px;color:var(--muted,#64748b);">días</div></div>
+                  <div><div style="font-family:Poppins;font-weight:800;font-size:22px;color:#8b5cf6;">€4.200</div><div style="font-size:12px;color:var(--muted,#64748b);">presupuesto</div></div>
+                  <div><div style="font-family:Poppins;font-weight:800;font-size:22px;color:#f59e0b;">49%</div><div style="font-size:12px;color:var(--muted,#64748b);">listo</div></div>
+                </div>
+                <button onClick="{{ goAgenda }}" style="align-self:flex-start;margin-top:20px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 60%,#ffd60a);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;font-family:Inter;font-size:14px;">Abrir agenda</button>
+              </div>
+            </div>
+
+            <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:22px;padding:22px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));margin-bottom:24px;">
+              <h2 style="font-family:Poppins;font-weight:700;font-size:18px;margin:0 0 14px;">Añadir un nuevo sueño</h2>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;">
+                <div><label style="font-size:12px;font-weight:600;color:var(--muted,#64748b);display:block;margin-bottom:6px;">Destino</label><input value="{{ newName }}" onChange="{{ onNewName }}" placeholder="Ej. Hanói" style="width:100%;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--input,rgba(255,255,255,.75));color:var(--text,#0f172a);border-radius:14px;padding:11px 14px;font-size:14px;font-family:Inter;outline:none;" /></div>
+                <div><label style="font-size:12px;font-weight:600;color:var(--muted,#64748b);display:block;margin-bottom:6px;">País</label><input value="{{ newCountry }}" onChange="{{ onNewCountry }}" placeholder="Ej. Vietnam" style="width:100%;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--input,rgba(255,255,255,.75));color:var(--text,#0f172a);border-radius:14px;padding:11px 14px;font-size:14px;font-family:Inter;outline:none;" /></div>
+                <div><label style="font-size:12px;font-weight:600;color:var(--muted,#64748b);display:block;margin-bottom:6px;">Categoría</label><select value="{{ newTag }}" onChange="{{ onNewTag }}" style="width:100%;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--input,rgba(255,255,255,.75));color:var(--text,#0f172a);border-radius:14px;padding:11px 14px;font-size:14px;font-family:Inter;outline:none;cursor:pointer;"><option>Cultura</option><option>Playa</option><option>Naturaleza</option><option>Ciudad</option><option>Aventura</option></select></div>
+                <button onClick="{{ addDestino }}" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6 60%,#ffd60a);color:#fff;border:none;border-radius:14px;padding:12px 20px;font-weight:700;cursor:pointer;font-family:Inter;font-size:14px;height:44px;">+ Añadir</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+              <sc-for list="{{ destinos }}" as="d" hint-placeholder-count="8">
+                <div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));background:linear-gradient(135deg,#8b5cf6,#3b82f6);">
+                  <img src="{{ d.img }}" data-seed="{{ d.seed }}" alt="{{ d.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.15) 30%,rgba(8,12,24,.78));"></div>
+                  <span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">{{ d.tag }}</span>
+                  <button onClick="{{ d.onFav }}" title="Favorito" style="position:absolute;top:10px;right:46px;width:30px;height:30px;border-radius:999px;border:none;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:{{ d.favColor }};font-size:15px;cursor:pointer;line-height:1;">{{ d.heart }}</button>
+                  <button onClick="{{ d.onDelete }}" title="Eliminar" style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:999px;border:none;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;font-size:16px;cursor:pointer;line-height:1;">×</button>
+                  <div style="position:absolute;left:16px;bottom:14px;color:#fff;">
+                    <div style="font-family:Poppins;font-weight:700;font-size:18px;">{{ d.name }}</div>
+                    <div style="font-size:12px;opacity:.85;">{{ d.country }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+        <!-- ============ BLOG ============ -->
+        <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;">
+            <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em;">Nuestro diario</h1>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 22px;">Reflexiones de Laura y Mateo antes (y después) del gran viaje.</p>
+
+            <div style="background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.12));border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:24px;padding:24px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));margin-bottom:26px;">
+              <h2 style="font-family:Poppins;font-weight:700;font-size:19px;margin:0 0 16px;">Reflexión antes / después</h2>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+                <div><label style="font-size:12px;font-weight:700;color:#3b82f6;display:block;margin-bottom:6px;">ANTES — ¿Qué esperáis del viaje?</label><textarea value="{{ reflAntes }}" onChange="{{ onReflAntes }}" placeholder="Escribe aquí tus expectativas..." style="width:100%;min-height:90px;resize:vertical;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--input,rgba(255,255,255,.75));color:var(--text,#0f172a);border-radius:14px;padding:12px 14px;font-size:14px;font-family:Inter;outline:none;line-height:1.5;"></textarea></div>
+                <div><label style="font-size:12px;font-weight:700;color:#8b5cf6;display:block;margin-bottom:6px;">DESPUÉS — ¿Qué os llevasteis?</label><textarea value="{{ reflDespues }}" onChange="{{ onReflDespues }}" placeholder="(Para rellenar al volver de Kioto)" style="width:100%;min-height:90px;resize:vertical;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--input,rgba(255,255,255,.75));color:var(--text,#0f172a);border-radius:14px;padding:12px 14px;font-size:14px;font-family:Inter;outline:none;line-height:1.5;"></textarea></div>
+              </div>
+              <button onClick="{{ saveReflection }}" style="margin-top:14px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 60%,#ffd60a);color:#fff;border:none;border-radius:999px;padding:12px 24px;font-weight:700;cursor:pointer;font-family:Inter;font-size:14px;">Guardar reflexión</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+              <sc-for list="{{ posts }}" as="p" hint-placeholder-count="6">
+                <article style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:22px;overflow:hidden;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                  <div style="position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#3b82f6,#8b5cf6);">
+                    <img src="{{ p.img }}" data-seed="{{ p.seed }}" alt="{{ p.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+                  </div>
+                  <div style="padding:18px 20px;">
+                    <span style="font-size:12px;font-weight:700;color:#3b82f6;">{{ p.author }} · {{ p.date }}</span>
+                    <h3 style="font-family:Poppins;font-weight:700;font-size:17px;margin:8px 0;line-height:1.3;">{{ p.title }}</h3>
+                    <p style="color:var(--muted,#64748b);font-size:14px;line-height:1.55;margin:0;">{{ p.excerpt }}</p>
+                  </div>
+                </article>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+        <!-- ============ INSPIRACIÓN ============ -->
+        <sc-if value="{{ isInsp }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;">
+            <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em;">Inspiración</h1>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 22px;">Guías editoriales para soñar (y planificar) mejor.</p>
+
+            <div style="position:relative;border-radius:26px;overflow:hidden;min-height:340px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:26px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));background:linear-gradient(135deg,#8b5cf6,#3b82f6);">
+              <img src="{{ inspHero.img }}" data-seed="{{ inspHero.seed }}" alt="hero" style="width:100%;height:100%;min-height:240px;object-fit:cover;" />
+              <div style="padding:34px;display:flex;flex-direction:column;justify-content:center;background:var(--glass2,rgba(255,255,255,0.82));backdrop-filter:blur(10px);">
+                <span style="align-self:flex-start;background:var(--chip,rgba(59,130,246,0.12));color:#3b82f6;font-weight:700;font-size:11px;padding:5px 11px;border-radius:999px;margin-bottom:14px;">DESTACADO · {{ inspHero.cat }}</span>
+                <h2 style="font-family:Poppins;font-weight:800;font-size:clamp(22px,2.6vw,30px);margin:0 0 12px;line-height:1.2;">{{ inspHero.title }}</h2>
+                <p style="color:var(--muted,#64748b);font-size:15px;line-height:1.6;margin:0 0 18px;max-width:46ch;">{{ inspHero.excerpt }}</p>
+                <span style="font-size:13px;color:var(--muted,#64748b);font-weight:600;">{{ inspHero.read }} de lectura</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+              <sc-for list="{{ articles }}" as="a" hint-placeholder-count="9">
+                <article style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:20px;overflow:hidden;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));cursor:pointer;transition:transform .2s;" style-hover="transform:translateY(-4px);">
+                  <div style="position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#3b82f6,#8b5cf6);">
+                    <img src="{{ a.img }}" data-seed="{{ a.seed }}" alt="{{ a.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+                    <span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.85);color:#0f172a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">{{ a.cat }}</span>
+                  </div>
+                  <div style="padding:16px 18px;">
+                    <h3 style="font-family:Poppins;font-weight:700;font-size:16px;margin:0 0 8px;line-height:1.3;">{{ a.title }}</h3>
+                    <span style="font-size:12px;color:var(--muted,#64748b);font-weight:600;">{{ a.read }}</span>
+                  </div>
+                </article>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+        <!-- ============ FRASES ============ -->
+        <sc-if value="{{ isFrases }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;">
+            <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em;">Frases que inspiran</h1>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 22px;">Guarda tus favoritas con el corazón. Tienes {{ favCount }} guardadas.</p>
+
+            <div style="position:relative;border-radius:26px;padding:46px 34px;margin-bottom:26px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#f59e0b);box-shadow:0 20px 50px rgba(59,130,246,.35);overflow:hidden;">
+              <div style="position:absolute;top:-30px;left:18px;font-size:160px;font-family:Poppins;font-weight:800;color:rgba(255,255,255,.16);line-height:1;">“</div>
+              <p style="position:relative;font-family:Poppins;font-weight:700;font-size:clamp(22px,3vw,34px);color:#fff;line-height:1.3;margin:0;max-width:24ch;">Planear el viaje ya es estar de viaje.</p>
+              <span style="position:relative;display:block;margin-top:16px;color:rgba(255,255,255,.85);font-weight:600;">— ViajecitosCheck</span>
+            </div>
+
+            <sc-if value="{{ hasFavs }}" hint-placeholder-val="{{ false }}">
+              <h2 style="font-family:Poppins;font-weight:700;font-size:19px;margin:0 0 14px;">Tus favoritas</h2>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:28px;">
+                <sc-for list="{{ favFrases }}" as="f" hint-placeholder-count="2">
+                  <div style="background:linear-gradient(135deg,rgba(255,214,10,.18),rgba(139,92,246,.12));border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:18px;padding:20px;display:flex;gap:12px;align-items:flex-start;">
+                    <span style="font-size:18px;color:#f59e0b;">★</span>
+                    <span style="font-size:15px;font-weight:600;line-height:1.45;">{{ f.text }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <h2 style="font-family:Poppins;font-weight:700;font-size:19px;margin:0 0 14px;">Todas las frases</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+              <sc-for list="{{ frases }}" as="f" hint-placeholder-count="9">
+                <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:18px;padding:20px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                  <span style="font-size:15px;font-weight:500;line-height:1.5;">{{ f.text }}</span>
+                  <button onClick="{{ f.onFav }}" title="Favorito" style="flex-shrink:0;width:34px;height:34px;border-radius:999px;border:1px solid var(--stroke,rgba(255,255,255,.65));background:var(--input,rgba(255,255,255,.6));color:{{ f.heartColor }};font-size:16px;cursor:pointer;line-height:1;">{{ f.heart }}</button>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+        <!-- ============ DESCUBRIR ============ -->
+        <sc-if value="{{ isDescubrir }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;max-width:680px;margin:0 auto;">
+            <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em;text-align:center;">Descubre tu próximo destino</h1>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 26px;text-align:center;">5 preguntas rápidas para encontrar el viaje que te llama.</p>
+
+            <sc-if value="{{ quizActive }}" hint-placeholder-val="{{ true }}">
+              <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:26px;padding:32px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:13px;font-weight:700;color:#3b82f6;">Pregunta {{ qNum }} de 5</span></div>
+                <div style="height:8px;border-radius:999px;background:var(--hairline,rgba(15,23,42,0.08));overflow:hidden;margin-bottom:24px;"><div style="height:100%;width:{{ qProgress }};background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-radius:999px;transition:width .35s ease;"></div></div>
+                <h2 style="font-family:Poppins;font-weight:700;font-size:23px;margin:0 0 22px;line-height:1.3;">{{ currentQuestion }}</h2>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <sc-for list="{{ currentOptions }}" as="o" hint-placeholder-count="4">
+                    <button onClick="{{ o.onPick }}" style="text-align:left;background:var(--input,rgba(255,255,255,.6));border:1.5px solid var(--stroke,rgba(255,255,255,.65));color:var(--text,#0f172a);border-radius:16px;padding:16px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:Inter;transition:all .15s;" style-hover="border-color:#3b82f6;background:var(--chip,rgba(59,130,246,0.10));">{{ o.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}">
+              <div style="border-radius:26px;overflow:hidden;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));">
+                <div style="position:relative;min-height:280px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);">
+                  <img src="{{ heroImg }}" data-seed="kyoto" alt="resultado" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.2),rgba(8,12,24,.75));"></div>
+                  <div style="position:absolute;left:28px;bottom:24px;right:28px;color:#fff;">
+                    <span style="background:#ffd60a;color:#0f172a;font-weight:800;font-size:11px;padding:5px 11px;border-radius:999px;">TU DESTINO IDEAL</span>
+                    <h2 style="font-family:Poppins;font-weight:800;font-size:34px;margin:10px 0 0;">Kioto, Japón</h2>
+                  </div>
+                </div>
+                <div style="background:var(--glass2,rgba(255,255,255,0.82));backdrop-filter:blur(10px);padding:28px;">
+                  <p style="font-size:16px;line-height:1.6;color:var(--text,#0f172a);margin:0 0 20px;">Buscas cultura que se respira despacio, templos al amanecer y sabores nuevos en buena compañía. Kioto es exactamente eso: tradición viva, jardines zen y una calma que se queda contigo.</p>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button onClick="{{ addKiotoFromQuiz }}" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6 60%,#ffd60a);color:#fff;border:none;border-radius:999px;padding:13px 24px;font-weight:700;cursor:pointer;font-family:Inter;font-size:14px;">Añadir a mi mapa de sueños</button>
+                    <button onClick="{{ restartQuiz }}" style="background:var(--glass,rgba(255,255,255,.6));border:1px solid var(--stroke,rgba(255,255,255,.65));color:var(--text,#0f172a);border-radius:999px;padding:13px 22px;font-weight:600;cursor:pointer;font-family:Inter;font-size:14px;">Repetir test</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+        </sc-if>
+
+        <!-- ============ ROADMAP ============ -->
+        <sc-if value="{{ isRoadmap }}" hint-placeholder-val="{{ false }}">
+          <section style="animation:fadeUp .5s ease;">
+            <span style="display:inline-block;background:var(--chip,rgba(59,130,246,0.10));color:#3b82f6;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;margin-bottom:12px;">Para el equipo de desarrollo</span>
+            <h1 style="font-family:Poppins;font-weight:800;font-size:clamp(26px,3.4vw,36px);margin:0 0 4px;letter-spacing:-.02em;">Próximos features</h1>
+            <p style="color:var(--muted,#64748b);font-size:15px;margin:0 0 24px;max-width:60ch;">Funcionalidades propuestas para las siguientes iteraciones de ViajecitosCheck. Vota las que te interesan para ayudarnos a priorizar.</p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+              <sc-for list="{{ features }}" as="ft" hint-placeholder-count="7">
+                <div style="background:var(--glass,rgba(255,255,255,0.56));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke,rgba(255,255,255,0.65));border-radius:22px;padding:24px;box-shadow:var(--shadow,0 16px 44px rgba(15,23,42,0.14));display:flex;flex-direction:column;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                    <div style="width:46px;height:46px;border-radius:14px;background:{{ ft.bg }};display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:800;color:#fff;font-size:18px;">{{ ft.icon }}</div>
+                    <span style="background:{{ ft.statusBg }};color:{{ ft.statusColor }};font-weight:700;font-size:11px;padding:5px 11px;border-radius:999px;letter-spacing:.02em;">{{ ft.status }}</span>
+                  </div>
+                  <h3 style="font-family:Poppins;font-weight:700;font-size:18px;margin:0 0 8px;">{{ ft.title }}</h3>
+                  <p style="color:var(--muted,#64748b);font-size:14px;line-height:1.55;margin:0 0 18px;flex:1;">{{ ft.desc }}</p>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                    <button onClick="{{ ft.onVote }}" style="{{ ft.voteStyle }}">{{ ft.voteLabel }}</button>
+                    <span style="font-size:13px;font-weight:700;color:var(--muted,#64748b);">{{ ft.votes }} votos</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+      </main>
+
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <nav class="vc-noscroll" style="position:sticky;bottom:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:var(--glass2,rgba(255,255,255,0.85));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--stroke,rgba(255,255,255,0.65));">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="8">
+            <button onClick="{{ n.onClick }}" style="{{ n.mStyle }}">{{ n.label }}</button>
+          </sc-for>
+        </nav>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  u(id){ return 'https://images.unsplash.com/photo-' + id + '?w=1000&q=80&auto=format&fit=crop'; }
+
+  state = {
+    activeTab: 'inicio',
+    dark: false,
+    mobile: false,
+    newName: '', newCountry: '', newTag: 'Cultura',
+    reflAntes: '', reflDespues: '',
+    quizQ: 0, quizAns: [],
+    checklist: [
+      { name: 'Documentos', items: [
+        { id:'d1', label:'Pasaporte vigente', done:true },
+        { id:'d2', label:'Exención de visado Japón', done:true },
+        { id:'d3', label:'Seguro de viaje contratado', done:true },
+        { id:'d4', label:'Copias digitales de documentos', done:true },
+        { id:'d5', label:'Carné de conducir internacional', done:false } ] },
+      { name: 'Reservas', items: [
+        { id:'r1', label:'Vuelos Madrid – Osaka', done:true },
+        { id:'r2', label:'Hotel en Gion (5 noches)', done:true },
+        { id:'r3', label:'Ryokan tradicional (2 noches)', done:true },
+        { id:'r4', label:'JR Pass 14 días', done:true },
+        { id:'r5', label:'Tour Fushimi Inari al amanecer', done:false },
+        { id:'r6', label:'Cena kaiseki reservada', done:false },
+        { id:'r7', label:'Entradas museo Studio Ghibli', done:false } ] },
+      { name: 'Dinero', items: [
+        { id:'m1', label:'Cambiar euros a yenes', done:true },
+        { id:'m2', label:'Tarjeta sin comisiones', done:true },
+        { id:'m3', label:'Presupuesto diario fijado', done:true },
+        { id:'m4', label:'App de gastos compartidos', done:false } ] },
+      { name: 'Equipaje', items: [
+        { id:'e1', label:'Maleta facturable', done:true },
+        { id:'e2', label:'Adaptador de enchufe Japón', done:true },
+        { id:'e3', label:'Calzado cómodo para caminar', done:true },
+        { id:'e4', label:'Ropa para 14 días', done:false },
+        { id:'e5', label:'Paraguas plegable', done:false },
+        { id:'e6', label:'Botiquín básico', done:false } ] },
+      { name: 'Salud', items: [
+        { id:'s1', label:'Vacunas al día', done:true },
+        { id:'s2', label:'Medicación personal', done:true },
+        { id:'s3', label:'Mascarillas', done:true },
+        { id:'s4', label:'Seguro médico activado', done:false } ] },
+      { name: 'Conectividad', items: [
+        { id:'c1', label:'eSIM de datos para Japón', done:false },
+        { id:'c2', label:'Google Maps offline', done:false },
+        { id:'c3', label:'Traductor offline', done:false } ] },
+      { name: 'Experiencias', items: [
+        { id:'x1', label:'Lista de templos imprescindibles', done:false },
+        { id:'x2', label:'Ruta gastronómica de Nishiki', done:false },
+        { id:'x3', label:'Onsen seleccionado', done:false },
+        { id:'x4', label:'Reserva teatro Kabuki', done:false },
+        { id:'x5', label:'Excursión a Arashiyama', done:false },
+        { id:'x6', label:'Souvenirs planificados', done:false } ] },
+    ],
+    destinos: [
+      { id:'k', name:'Kioto', country:'Japón', tag:'Cultura', img:this.u('1493976040374-85c8e12f0c0e'), seed:'kyoto', fav:true },
+      { id:'sa', name:'Santorini', country:'Grecia', tag:'Playa', img:this.u('1570077188670-e3a8d69ac5ff'), seed:'santorini', fav:false },
+      { id:'pa', name:'Patagonia', country:'Argentina', tag:'Naturaleza', img:this.u('1531794343595-d3a0e3b4f6c4'), seed:'patagonia', fav:true },
+      { id:'ba', name:'Bali', country:'Indonesia', tag:'Playa', img:this.u('1537953773345-d172ccf13cf1'), seed:'bali', fav:false },
+      { id:'li', name:'Lisboa', country:'Portugal', tag:'Ciudad', img:this.u('1585208798174-6cedd86e019a'), seed:'lisbon', fav:false },
+      { id:'is', name:'Islandia', country:'Islandia', tag:'Aventura', img:this.u('1504829857797-ddff29c27927'), seed:'iceland', fav:false },
+      { id:'ma', name:'Marrakech', country:'Marruecos', tag:'Cultura', img:this.u('1597212618440-806262de4f6b'), seed:'marrakech', fav:false },
+      { id:'nz', name:'Nueva Zelanda', country:'Nueva Zelanda', tag:'Aventura', img:this.u('1469521669194-babb45599def'), seed:'newzealand', fav:false },
+    ],
+    frases: [
+      { id:'q1', text:'Cada billete es una promesa que te haces a ti mismo.', fav:true },
+      { id:'q2', text:'No esperes el momento perfecto; haz perfecto el momento de partir.', fav:false },
+      { id:'q3', text:'Los mapas se dibujan con los pies, no con las manos.', fav:false },
+      { id:'q4', text:'El equipaje más ligero es el que deja fuera los miedos.', fav:true },
+      { id:'q5', text:'Kioto no se visita, se respira.', fav:false },
+      { id:'q6', text:'Ahorrar para un viaje también es viajar un poco cada día.', fav:false },
+      { id:'q7', text:'Las mejores fotos son las que recuerdas sin mirarlas.', fav:false },
+      { id:'q8', text:'Un idioma nuevo es una ventana más a la misma vista.', fav:false },
+      { id:'q9', text:'Planear el viaje ya es estar de viaje.', fav:false },
+      { id:'q10', text:'Las distancias se acortan cuando alguien te espera al otro lado.', fav:false },
+      { id:'q11', text:'Perderse en una ciudad nueva es la forma más honesta de encontrarse.', fav:false },
+      { id:'q12', text:'Hay templos que se visitan y otros que se llevan dentro.', fav:false },
+      { id:'q13', text:'El sueño de Kioto empezó con una lista de tareas.', fav:false },
+      { id:'q14', text:'Viajar despacio es la única manera de llegar lejos.', fav:false },
+      { id:'q15', text:'Cada destino tachado es un miedo menos.', fav:false },
+    ],
+    reflections: [],
+    features: [
+      { id:'f1', icon:'IA', title:'Asistente IA de itinerarios', desc:'Genera un plan día a día según presupuesto, fechas e intereses de la pareja.', status:'EN DESARROLLO', votes:128, voted:false },
+      { id:'f2', icon:'€', title:'Gastos compartidos en tiempo real', desc:'Divide automáticamente los gastos entre Laura y Mateo y liquida saldos.', status:'PRÓXIMAMENTE Q3', votes:96, voted:false },
+      { id:'f3', icon:'✈', title:'Reservas integradas', desc:'Busca y reserva vuelos y alojamiento sin salir de la app.', status:'INVESTIGACIÓN', votes:74, voted:false },
+      { id:'f4', icon:'co', title:'Viajes colaborativos', desc:'Invita a amigos a un viaje compartido y planifica el checklist en equipo.', status:'PRÓXIMAMENTE', votes:61, voted:false },
+      { id:'f5', icon:'◷', title:'Modo offline completo', desc:'Agenda, mapa y documentos accesibles sin conexión durante el viaje.', status:'PLANEADO', votes:53, voted:false },
+      { id:'f6', icon:'★', title:'Diario de viaje con fotos', desc:'Convierte las reflexiones antes/después en un álbum con fotos y ubicaciones.', status:'IDEA', votes:42, voted:false },
+      { id:'f7', icon:'📱', title:'App móvil nativa', desc:'Versión iOS y Android con notificaciones de recordatorios de tareas.', status:'EN DESARROLLO', votes:88, voted:false },
+    ],
+    quizData: [
+      { q:'¿Qué te mueve a viajar?', opts:['Cultura y templos','Naturaleza salvaje','Playa y descanso','Gastronomía'] },
+      { q:'¿Tu ritmo ideal de viaje?', opts:['Tranquilo y contemplativo','Aventura sin parar','Equilibrado'] },
+      { q:'¿Qué clima prefieres?', opts:['Templado y suave','Frío y dramático','Cálido y soleado'] },
+      { q:'¿Con quién viajas?', opts:['En pareja','Solo/a','Con amigos','En familia'] },
+      { q:'¿Qué recuerdo quieres llevarte?', opts:['Paisajes únicos','Sabores nuevos','Paz interior','Historias para contar'] },
+    ],
+  };
+
+  // ---- navigation ----
+  setTab = (t) => this.setState({ activeTab: t });
+  toggleTheme = () => this.setState(s => ({ dark: !s.dark }));
+  toggleMobile = () => this.setState(s => ({ mobile: !s.mobile }));
+
+  // ---- checklist ----
+  toggleItem = (id) => this.setState(s => ({
+    checklist: s.checklist.map(g => ({ ...g, items: g.items.map(i => i.id === id ? { ...i, done: !i.done } : i) }))
+  }));
+
+  // ---- destinos CRUD ----
+  onNewName = (e) => this.setState({ newName: e.target.value });
+  onNewCountry = (e) => this.setState({ newCountry: e.target.value });
+  onNewTag = (e) => this.setState({ newTag: e.target.value });
+  addDestino = () => {
+    const name = (this.state.newName || '').trim();
+    if (!name) return;
+    const pool = ['1506905925346-21bda4d32df4','1507525428034-b723cf961d3e','1519681393784-d120267933ba','1441974231531-c6227db76b6e','1470770841072-f978cf4d019e','1501785888041-af3ef285b470'];
+    const img = this.u(pool[Math.floor(Math.random()*pool.length)]);
+    const seed = name.toLowerCase().replace(/[^a-z0-9]+/g,'-') || 'travel';
+    const d = { id:'n'+Date.now(), name, country:(this.state.newCountry||'').trim()||'Por descubrir', tag:this.state.newTag, img, seed, fav:false };
+    this.setState(s => ({ destinos:[d, ...s.destinos], newName:'', newCountry:'', newTag:'Cultura' }));
+  };
+  delDestino = (id) => this.setState(s => ({ destinos: s.destinos.filter(d => d.id !== id) }));
+  toggleFav = (id) => this.setState(s => ({ destinos: s.destinos.map(d => d.id === id ? { ...d, fav: !d.fav } : d) }));
+
+  // ---- frases ----
+  toggleFrase = (id) => this.setState(s => ({ frases: s.frases.map(f => f.id === id ? { ...f, fav: !f.fav } : f) }));
+
+  // ---- blog ----
+  onReflAntes = (e) => this.setState({ reflAntes: e.target.value });
+  onReflDespues = (e) => this.setState({ reflDespues: e.target.value });
+  saveReflection = () => {
+    const a = (this.state.reflAntes||'').trim();
+    const d = (this.state.reflDespues||'').trim();
+    if (!a && !d) return;
+    const entry = { id:'rf'+Date.now(), author:'Laura', date:'hoy', title: a ? a.slice(0,48) : 'Reflexión del viaje', excerpt: d || a, img:this.u('1528164344705-47542687000d'), seed:'journal'+Date.now() };
+    this.setState(s => ({ reflections:[entry], reflAntes:'', reflDespues:'' }));
+  };
+
+  // ---- quiz ----
+  pickOption = (i) => {
+    const ans = [...this.state.quizAns, i];
+    this.setState({ quizAns: ans, quizQ: this.state.quizQ + 1 });
+  };
+  restartQuiz = () => this.setState({ quizQ:0, quizAns:[] });
+  addKiotoFromQuiz = () => {
+    const exists = this.state.destinos.some(d => d.name === 'Kioto');
+    if (!exists) {
+      const d = { id:'kq'+Date.now(), name:'Kioto', country:'Japón', tag:'Cultura', img:this.u('1493976040374-85c8e12f0c0e'), seed:'kyoto', fav:true };
+      this.setState(s => ({ destinos:[d, ...s.destinos] }));
+    }
+    this.setState({ activeTab:'mapa' });
+  };
+
+  // ---- roadmap ----
+  voteFeature = (id) => this.setState(s => ({
+    features: s.features.map(f => f.id === id ? { ...f, voted: !f.voted, votes: f.voted ? f.votes-1 : f.votes+1 } : f)
+  }));
+
+  componentDidMount() {
+    this._imgErr = (e) => {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.dataset && t.dataset.seed && !t.dataset.fb) {
+        t.dataset.fb = '1';
+        t.src = 'https://picsum.photos/seed/' + t.dataset.seed + '/1000/700';
+      }
+    };
+    window.addEventListener('error', this._imgErr, true);
+  }
+  componentWillUnmount() {
+    if (this._imgErr) window.removeEventListener('error', this._imgErr, true);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark, mobile = s.mobile;
+
+    const vars = dark ? {
+      '--bg':'radial-gradient(circle at 10% 8%, rgba(139,92,246,0.30), transparent 38%), radial-gradient(circle at 86% 10%, rgba(59,130,246,0.26), transparent 36%), radial-gradient(circle at 50% 98%, rgba(255,214,10,0.12), transparent 34%), #0b1120',
+      '--text':'#e8eefb','--muted':'#94a3b8',
+      '--glass':'rgba(23,33,54,0.55)','--glass2':'rgba(20,29,48,0.82)','--stroke':'rgba(255,255,255,0.10)','--hairline':'rgba(255,255,255,0.10)',
+      '--shadow':'0 18px 50px rgba(0,0,0,0.45)','--input':'rgba(15,23,42,0.55)','--chip':'rgba(59,130,246,0.18)'
+    } : {
+      '--bg':'radial-gradient(circle at 10% 8%, rgba(139,92,246,0.28), transparent 34%), radial-gradient(circle at 86% 10%, rgba(59,130,246,0.24), transparent 32%), radial-gradient(circle at 50% 96%, rgba(255,214,10,0.20), transparent 30%), #f8fafc',
+      '--text':'#0f172a','--muted':'#64748b',
+      '--glass':'rgba(255,255,255,0.56)','--glass2':'rgba(255,255,255,0.80)','--stroke':'rgba(255,255,255,0.65)','--hairline':'rgba(15,23,42,0.08)',
+      '--shadow':'0 16px 44px rgba(15,23,42,0.14)','--input':'rgba(255,255,255,0.75)','--chip':'rgba(59,130,246,0.10)'
+    };
+
+    const rootStyle = { ...vars, minHeight:'100vh', background:'var(--bg)', color:'var(--text)', fontFamily:'Inter, system-ui, sans-serif' };
+    const stageStyle = mobile
+      ? { minHeight:'100vh', display:'flex', flexDirection:'column', alignItems:'center', gap:'14px', padding:'26px 12px 40px', background: dark ? '#05070d' : '#c2c8d4' }
+      : {};
+    const frameStyle = mobile
+      ? { width:'390px', height:'820px', borderRadius:'44px', border:'11px solid '+(dark?'#1e293b':'#0b1120'), overflowY:'auto', overflowX:'hidden', position:'relative', background:'var(--bg)', boxShadow:'0 44px 90px rgba(0,0,0,0.45)' }
+      : { width:'100%' };
+
+    // nav
+    const defs = [['inicio','Inicio'],['agenda','Agenda'],['mapa','Mapa de sueños'],['blog','Blog'],['inspiracion','Inspiración'],['frases','Frases'],['descubrir','Descubrir'],['roadmap','Roadmap']];
+    const navItems = defs.map(([key,label]) => {
+      const active = s.activeTab === key;
+      const base = { padding:'8px 14px', borderRadius:'999px', fontSize:'14px', fontWeight:600, cursor:'pointer', border:'none', fontFamily:'Inter', whiteSpace:'nowrap' };
+      const style = active
+        ? { ...base, background:'linear-gradient(135deg,#3b82f6,#8b5cf6)', color:'#fff', boxShadow:'0 6px 16px rgba(59,130,246,.35)' }
+        : { ...base, background:'transparent', color:'var(--muted)' };
+      const mStyle = active
+        ? { ...base, fontSize:'13px', background:'linear-gradient(135deg,#3b82f6,#8b5cf6)', color:'#fff', flex:'0 0 auto' }
+        : { ...base, fontSize:'13px', background:'var(--chip)', color:'var(--text)', flex:'0 0 auto' };
+      return { key, label, active, style, mStyle, onClick: () => this.setTab(key) };
+    });
+
+    // checklist computed
+    let done = 0, total = 0;
+    s.checklist.forEach(g => g.items.forEach(i => { total++; if (i.done) done++; }));
+    const pct = Math.round(done/total*100);
+    const checklist = s.checklist.map(g => ({
+      name: g.name,
+      items: g.items.map(it => ({
+        label: it.label,
+        check: it.done ? '✓' : '',
+        onToggle: () => this.toggleItem(it.id),
+        boxStyle: { flexShrink:0, width:'22px', height:'22px', borderRadius:'7px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'13px', fontWeight:800, color:'#fff', border: it.done ? 'none':'1.5px solid var(--muted)', background: it.done ? 'linear-gradient(135deg,#3b82f6,#8b5cf6)' : 'transparent' },
+        labelStyle: { fontSize:'14.5px', fontWeight:500, color: it.done ? 'var(--muted)' : 'var(--text)', textDecoration: it.done ? 'line-through' : 'none' }
+      }))
+    }));
+
+    // budget
+    const budgetRaw = [['Vuelos',1200,'#3b82f6'],['Alojamiento',1100,'#8b5cf6'],['Comida',700,'#f59e0b'],['Transporte (JR Pass)',450,'#3b82f6'],['Experiencias',500,'#8b5cf6'],['Extras',250,'#f59e0b']];
+    const budget = budgetRaw.map(([name,amt,color]) => ({ name, amt:amt.toLocaleString('es-ES'), w:Math.round(amt/1200*100)+'%', color }));
+
+    // destinos
+    const destinos = s.destinos.map(d => ({
+      ...d,
+      heart: d.fav ? '♥' : '♡',
+      favColor: d.fav ? '#ff5e8a' : '#fff',
+      onFav: () => this.toggleFav(d.id),
+      onDelete: () => this.delDestino(d.id),
+    }));
+    const previewDestinos = s.destinos.slice(0,3);
+
+    // frases
+    const frases = s.frases.map(f => ({ ...f, heart: f.fav ? '★' : '☆', heartColor: f.fav ? '#f59e0b' : 'var(--muted)', onFav: () => this.toggleFrase(f.id) }));
+    const favFrases = s.frases.filter(f => f.fav);
+
+    // inspiración
+    const inspHero = { img:this.u('1493976040374-85c8e12f0c0e'), seed:'kyoto-guide', cat:'GUÍA', title:'Kioto en 14 días: la guía emocional para no perderte nada', excerpt:'Un recorrido pensado para sentir la ciudad sin agobios, con tiempo para los templos al amanecer y los callejones de Gion al atardecer.', read:'12 min' };
+    const artRaw = [
+      ['Cómo ahorrar 4.000€ para tu viaje soñado en un año','Finanzas','6 min','1554224155-6726b3ff858f'],
+      ['Templos de Kioto que casi nadie visita','Cultura','8 min','1545569341-9eb8b30979d9'],
+      ['Comer en Japón sin saber japonés','Gastronomía','5 min','1512621776951-a57141f2eefd'],
+      ['El arte de viajar despacio','Filosofía','7 min','1469474968028-56623f02e42e'],
+      ['Maleta para 14 días: la lista definitiva','Práctico','4 min','1553062407-98eeb64c6a62'],
+      ['Onsen: etiqueta y secretos de los baños termales','Cultura','6 min','1540206395-68808572332f'],
+      ['Fotografía de viaje con el móvil','Creatividad','5 min','1502920917128-1aa500764cbd'],
+      ['Patagonia vs Islandia: ¿dónde ir primero?','Naturaleza','9 min','1504829857797-ddff29c27927'],
+      ['Viajar en pareja sin discutir por el itinerario','Relaciones','6 min','1469854523086-cc02fe5d8800'],
+    ];
+    const articles = artRaw.map(([title,cat,read,id],idx) => ({ title, cat, read, img:this.u(id), seed:'art'+idx }));
+
+    // blog
+    const postRaw = [
+      ['Por qué elegimos Kioto','Laura','12 jun','Cuando Mateo señaló Japón en el mapa, supimos que el sueño tenía nombre y fecha.','1493976040374-85c8e12f0c0e'],
+      ['Nuestro primer mes ahorrando','Mateo','5 jun','€120 a la semana en un sobre digital. Pequeño, constante, imparable.','1554224155-6726b3ff858f'],
+      ['El miedo a volar (y cómo lo vencemos)','Laura','28 may','Doce horas de vuelo asustan menos cuando piensas en lo que hay al aterrizar.','1436491865332-7a61a109cc05'],
+      ['Aprendiendo hiragana juntos','Mateo','19 may','Una tarjeta nueva cada día. Ya pedimos té sin señalar la carta.','1528164344705-47542687000d'],
+      ['La lista que lo cambió todo','Laura','10 may','35 tareas convirtieron una idea bonita en un plan de verdad.','1484417894907-623942c8ee29'],
+      ['Lo que esperamos sentir en Fushimi Inari','Mateo','2 may','Miles de torii rojos y, entre ellos, dos personas cumpliendo una promesa.','1545569341-9eb8b30979d9'],
+    ];
+    let posts = postRaw.map(([title,author,date,excerpt,id],idx) => ({ title, author, date, excerpt, img:this.u(id), seed:'post'+idx }));
+    if (s.reflections.length) posts = [...s.reflections, ...posts];
+
+    // quiz
+    const quizActive = s.quizQ < 5;
+    const quizDone = s.quizQ >= 5;
+    const cur = s.quizData[s.quizQ] || s.quizData[0];
+    const currentOptions = (cur.opts).map((label,i) => ({ label, onPick: () => this.pickOption(i) }));
+
+    // features
+    const statusMap = {
+      'EN DESARROLLO': ['rgba(34,197,94,.16)','#16a34a'],
+      'PRÓXIMAMENTE Q3': ['rgba(255,214,10,.22)','#b45309'],
+      'PRÓXIMAMENTE': ['rgba(255,214,10,.22)','#b45309'],
+      'INVESTIGACIÓN': ['rgba(139,92,246,.18)','#7c3aed'],
+      'PLANEADO': ['rgba(59,130,246,.16)','#2563eb'],
+      'IDEA': ['rgba(100,116,139,.18)','#475569'],
+    };
+    const bgs = ['linear-gradient(135deg,#3b82f6,#8b5cf6)','linear-gradient(135deg,#8b5cf6,#3b82f6)','linear-gradient(135deg,#3b82f6,#f59e0b)','linear-gradient(135deg,#8b5cf6,#f59e0b)','linear-gradient(135deg,#3b82f6,#8b5cf6)','linear-gradient(135deg,#f59e0b,#8b5cf6)','linear-gradient(135deg,#3b82f6,#8b5cf6)'];
+    const features = s.features.map((f,idx) => {
+      const sm = statusMap[f.status] || ['rgba(100,116,139,.18)','#475569'];
+      const voteBase = { borderRadius:'999px', padding:'9px 16px', fontWeight:700, fontSize:'13px', cursor:'pointer', fontFamily:'Inter' };
+      return {
+        ...f,
+        bg: bgs[idx % bgs.length],
+        statusBg: sm[0], statusColor: sm[1],
+        onVote: () => this.voteFeature(f.id),
+        voteLabel: f.voted ? '✓ Te interesa' : 'Me interesa',
+        voteStyle: f.voted
+          ? { ...voteBase, border:'none', background:'linear-gradient(135deg,#3b82f6,#8b5cf6)', color:'#fff' }
+          : { ...voteBase, border:'1px solid var(--stroke)', background:'var(--input)', color:'var(--text)' },
+      };
+    });
+
+    return {
+      rootStyle, stageStyle, frameStyle,
+      isDesktop: !mobile, isMobile: mobile,
+      themeLabel: dark ? 'Modo claro' : 'Modo oscuro',
+      navItems,
+      toggleTheme: this.toggleTheme, toggleMobile: this.toggleMobile,
+      goAgenda: () => this.setTab('agenda'), goMapa: () => this.setTab('mapa'), goRoadmap: () => this.setTab('roadmap'),
+      isInicio: s.activeTab==='inicio', isAgenda: s.activeTab==='agenda', isMapa: s.activeTab==='mapa',
+      isBlog: s.activeTab==='blog', isInsp: s.activeTab==='inspiracion', isFrases: s.activeTab==='frases',
+      isDescubrir: s.activeTab==='descubrir', isRoadmap: s.activeTab==='roadmap',
+      heroImg: this.u('1493976040374-85c8e12f0c0e'),
+      stats: [
+        { value:'49%', label:'Preparativos listos', color:'#3b82f6' },
+        { value:'62', label:'Días para Kioto', color:'#8b5cf6' },
+        { value:'€2.450', label:'Ahorrados', color:'#f59e0b' },
+        { value: s.destinos.length, label:'Destinos soñados', color:'#3b82f6' },
+      ],
+      rituales: [
+        { mark:'語', bg:'linear-gradient(135deg,#3b82f6,#8b5cf6)', title:'10 min de japonés', desc:'Cada mañana, una palabra nueva antes del café.' },
+        { mark:'€', bg:'linear-gradient(135deg,#8b5cf6,#f59e0b)', title:'Ahorro semanal', desc:'€120 al sobre del viaje, todos los domingos.' },
+        { mark:'✦', bg:'linear-gradient(135deg,#3b82f6,#f59e0b)', title:'Domingo de inspiración', desc:'Un artículo o vídeo de Kioto en pareja.' },
+      ],
+      previewDestinos,
+      doneCount: done, totalCount: total, pct, pctW: pct+'%',
+      checklist, budget,
+      destinos,
+      newName: s.newName, newCountry: s.newCountry, newTag: s.newTag,
+      onNewName: this.onNewName, onNewCountry: this.onNewCountry, onNewTag: this.onNewTag,
+      addDestino: this.addDestino,
+      reflAntes: s.reflAntes, reflDespues: s.reflDespues,
+      onReflAntes: this.onReflAntes, onReflDespues: this.onReflDespues, saveReflection: this.saveReflection,
+      posts,
+      inspHero, articles,
+      frases, favFrases, favCount: favFrases.length, hasFavs: favFrases.length > 0,
+      quizActive, quizDone,
+      qNum: Math.min(s.quizQ+1,5), qProgress: Math.round((s.quizQ)/5*100)+'%',
+      currentQuestion: cur.q, currentOptions,
+      restartQuiz: this.restartQuiz, addKiotoFromQuiz: this.addKiotoFromQuiz,
+      features,
+    };
+  }
+}
+</script>
+</body>
+</html>

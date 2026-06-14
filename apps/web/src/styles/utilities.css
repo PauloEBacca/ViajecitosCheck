@@ -1,0 +1,11 @@
+.is-hidden {
+  display: none !important;
+}
+
+.u-text-muted {
+  color: var(--color-muted);
+}
+
+.u-text-center {
+  text-align: center;
+}

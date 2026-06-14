@@ -1,0 +1,29 @@
+/**
+ * ==========================================================================
+ * GLOBAL.CSS — Punto de entrada único de estilos (ViajecitosCheck)
+ * ==========================================================================
+ *
+ * Orden de capas (cascada predecible, estilo ITCSS simplificado):
+ *
+ *   1. tokens      → variables CSS (design tokens)
+ *   2. base        → reset + elementos HTML
+ *   3. components  → UI reutilizable (header, botones, cards, forms)
+ *   4. pages       → layouts por ruta (.page-home, .page-agenda…)
+ *   5. features    → bloques de dominio (agenda, mapa, blog, quiz)
+ *   6. utilities   → helpers puntuales (.u-*, .is-*)
+ *
+ * Documentación humana: docs/guia-estilos-frontend.md
+ *
+ * Importar SOLO este archivo desde main.tsx:
+ *   import './styles/global.css'
+ * ==========================================================================
+ */
+
+@layer tokens, base, components, pages, features, utilities;
+
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./components.css" layer(components);
+@import "./pages.css" layer(pages);
+@import "./features.css" layer(features);
+@import "./utilities.css" layer(utilities);

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViajecitosCheck — Design Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="tag">Design brief · Jun 2026</p>
+      <h1>ViajecitosCheck</h1>
+      <p>
+        Web app de planificación de viajes — emocional y práctica. Glassmorphism premium,
+        paleta azul + morado + amarillo. Persona demo: Laura y Mateo planean Kioto (ago 2026).
+      </p>
+      <p><strong>Tagline:</strong> Convierte tus sueños de viaje en experiencias reales.</p>
+    </header>
+
+    <section class="card">
+      <h2>Objetivo del mockup</h2>
+      <p>Diseñar 7 pantallas desktop (1440px) coherentes con las referencias visuales abajo. Incluir dark mode en Home y Agenda, y mobile en Home + Agenda.</p>
+      <div class="warn">
+        <strong>No usar</strong> el tema legacy lilac/rosa (#7C3AED, #DB2777). Solo la paleta canónica azul/morado/amarillo.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Paleta de marca</h2>
+      <div class="grid-3">
+        <div class="swatch" style="background:#3b82f6">Brand Blue<small>#3B82F6</small></div>
+        <div class="swatch" style="background:#8b5cf6">Brand Purple<small>#8B5CF6</small></div>
+        <div class="swatch" style="background:#ffd60a;color:#0f172a">Brand Yellow<small>#FFD60A</small></div>
+        <div class="swatch" style="background:#0f172a">Text Light<small>#0F172A</small></div>
+        <div class="swatch" style="background:#64748b">Muted<small>#64748B</small></div>
+        <div class="swatch" style="background:#f8fafc;color:#0f172a;border:1px solid #e2e8f0">Surface<small>#F8FAFC</small></div>
+      </div>
+      <p style="margin-top:1rem"><strong>CTA gradient:</strong> 135deg blue → purple → yellow</p>
+      <p><strong>Glass:</strong> rgba(255,255,255,0.56) + blur 18px + borde translúcido</p>
+    </section>
+
+    <section class="card">
+      <h2>Tipografía</h2>
+      <p><strong style="font-family:Poppins;font-size:1.5rem">Poppins</strong> — títulos, logo (600–800)</p>
+      <p><strong style="font-family:Inter;font-size:1.1rem">Inter</strong> — cuerpo, UI, labels (400–600)</p>
+    </section>
+
+    <section class="card">
+      <h2>Shell global</h2>
+      <ul class="compact">
+        <li>Header sticky glass: logo + nav (7 links) + avatar "Laura" + toggle tema</li>
+        <li>Banner demo: "Vista previa con datos de demostración…"</li>
+        <li>Contenido max-width ~1200px</li>
+      </ul>
+      <p><strong>Nav:</strong> Inicio · Agenda · Mapa de sueños · Blog · Inspiración · Frases · Descubrir</p>
+    </section>
+
+    <section class="card">
+      <h2>7 pantallas a diseñar</h2>
+      <table>
+        <thead>
+          <tr><th>Pantalla</th><th>Contenido clave</th><th>Referencia</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Home</td><td>Hero 2 cols, stats 49%, rituales, preview 3 destinos</td><td>Sí PNG</td></tr>
+          <tr><td>Agenda</td><td>Progress 49%, checklist 35 ítems, presupuesto €4200, energía 72%</td><td>Sí PNG</td></tr>
+          <tr><td>Mapa de sueños</td><td>Form CRUD, spotlight Kioto, grid 8 destinos con fotos</td><td>Sí PNG</td></tr>
+          <tr><td>Blog</td><td>Reflexión antes/después, form, 6 posts con fotos</td><td>Nueva</td></tr>
+          <tr><td>Inspiración</td><td>Artículo hero + grid 9 artículos editoriales</td><td>Nueva</td></tr>
+          <tr><td>Frases</td><td>Quote grande, favoritas, grid 15 frases</td><td>Nueva</td></tr>
+          <tr><td>Descubrir</td><td>Quiz 5 preguntas → resultado Kioto</td><td>Nueva</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Componentes</h2>
+      <div class="grid-2">
+        <div>
+          <a class="btn-primary" href="#">Botón primario CTA</a>
+          <p style="margin-top:0.75rem;color:var(--muted);font-size:0.9rem">Gradient pill + shadow</p>
+        </div>
+        <div>
+          <ul class="compact">
+            <li>Card glass radius 24px</li>
+            <li>Progress bar con fill gradient</li>
+            <li>Badges prioridad: alta/media/baja</li>
+            <li>Dream card: foto 4:3 + overlay título</li>
+            <li>Inputs radius 16px, focus ring azul</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Datos demo (copy realista)</h2>
+      <ul class="compact">
+        <li>Usuarios: Laura García + Mateo Ruiz</li>
+        <li>Viaje activo: Kioto, Japón · 15–28 ago 2026 · 14 días</li>
+        <li>Checklist: 17/35 completados (49%)</li>
+        <li>Presupuesto: €4.200 total, €2.450 ahorrados</li>
+        <li>Destinos: Kioto, Santorini, Patagonia, Bali, Lisboa, Islandia, Marrakech, NZ</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Referencias visuales existentes</h2>
+      <div class="grid-3 mockup">
+        <figure>
+          <img src="images/mockup-home-viajecitoscheck.png" alt="Mockup Home" />
+          <figcaption>Home</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mockup-agenda-viajecitoscheck.png" alt="Mockup Agenda" />
+          <figcaption>Agenda</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mockup-mapa-suenos-viajecitoscheck.png" alt="Mockup Mapa de sueños" />
+          <figcaption>Mapa de sueños</figcaption>
+        </figure>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem">Mejorar: jerarquía tipográfica, spacing 8px, nav mobile, hover/focus states.</p>
+    </section>
+
+    <section class="card">
+      <h2>Prompt sugerido para Claude Design</h2>
+      <p>
+        Crea mockups de las 7 pantallas de ViajecitosCheck usando este brief y las imágenes de referencia.
+        Estilo glassmorphism premium, Inter + Poppins, paleta #3B82F6 / #8B5CF6 / #FFD60A.
+        Desktop 1440px, dark mode Home+Agenda, mobile Home+Agenda. Narrativa: Laura y Mateo → Kioto 2026.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

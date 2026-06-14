@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+*.local
+.DS_Store
+
+# Artefactos de diseño descargables (ya están en docs/ como carpetas)
+docs/*.zip
+docs/**/*.raw
+docs/**/.thumbnail
